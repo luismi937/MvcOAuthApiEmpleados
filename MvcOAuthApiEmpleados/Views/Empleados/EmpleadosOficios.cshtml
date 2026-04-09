@@ -1,0 +1,75 @@
+﻿@model IEnumerable<MvcOAuthApiEmpleados.Models.Empleado>
+
+@{
+    ViewData["Title"] = "Empleados por Oficio";
+    List<string> oficios = ViewData["OFICIOS"] as List<string> ?? new List<string>();
+}
+
+<h1>Empleados por Oficio</h1>
+
+<form asp-action="EmpleadosOficios" method="post" class="mb-4">
+    <div class="mb-3">
+        <label class="form-label">Selecciona oficios</label>
+        <div>
+            @foreach (string oficio in oficios)
+            {
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" name="oficios" value="@oficio" id="oficio_@oficio" />
+                    <label class="form-check-label" for="oficio_@oficio">@oficio</label>
+                </div>
+            }
+        </div>
+    </div>
+
+    <button type="submit" name="accion" value="mostrar" class="btn btn-primary">Mostrar salarios</button>
+    <button type="submit" name="accion" value="update" class="btn btn-warning">Update salarios</button>
+</form>
+
+@if (Model != null && Model.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Apellido)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Oficio)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Salario)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.IdDepartamento)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+@foreach (var item in Model)
+{
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Apellido)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Oficio)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Salario)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.IdDepartamento)
+                </td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.Id })
+                </td>
+            </tr>
+}
+        </tbody>
+    </table>
+}
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>

@@ -1,0 +1,17 @@
+﻿@model MvcOAuthApiEmpleados.Models.Empleado
+
+<div>
+    <h1>Perfil del Empleado</h1>
+
+    @if (Model != null)
+    {
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">@Model.Apellido</h5>
+                <p class="card-text"><strong>Oficio:</strong> @Model.Oficio</p>
+                <p class="card-text"><strong>Salario:</strong> @Model.Salario</p>
+                <p class="card-text"><strong>Departamento ID:</strong> @Model.IdDepartamento</p>
+            </div>
+        </div>
+    }
+</div>
